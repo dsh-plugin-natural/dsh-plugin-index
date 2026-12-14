@@ -1,0 +1,28 @@
+{
+  "name": "@dsh-plugin-natural/dsh-plugin-index",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH (DeepSeek Harness) plugin market index for the dsh-plugin-natural GitHub organization",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync-generator": "node scripts/sync-generator.mjs",
+    "collect": "node scripts/collect.mjs",
+    "generate": "node --experimental-transform-types --no-warnings vendor/plugin-market-generator/src/bin.ts --input build/sources.txt --output site/raw.json --cache .plugin-market-cache --concurrency 8 --title \"dsh-plugin-natural Plugins\"",
+    "finalize": "node scripts/finalize.mjs site/raw.json site/index.json",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-package-manifest": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-plugin-market-index": "0.3.0-rc.1",
+    "commander": "^15.0.0",
+    "hosted-git-info": "^9.0.3",
+    "resolve.exports": "^2.0.3",
+    "semver": "^7.8.5",
+    "tar": "^7.5.22",
+    "yaml": "^2.9.0"
+  }
+}

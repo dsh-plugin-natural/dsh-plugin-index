@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>dsh-plugin-natural 插件源 · DSH Plugin Index</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #1f2937;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: #172554;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    .subtitle { margin: 0 0 24px; color: var(--muted); }
+    .url-box {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .url-box code {
+      flex: 1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      word-break: break-all;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    .hint {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .list {
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: var(--accent-soft);
+      padding: 6px;
+      flex-shrink: 0;
+    }
+    .icon-placeholder {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .card-body { flex: 1; min-width: 0; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title { font-weight: 600; font-size: 1.05rem; }
+    .pkg { font-family: ui-monospace, monospace; font-size: 0.82rem; color: var(--muted); }
+    .desc { margin: 6px 0 10px; color: var(--muted); font-size: 0.93rem; }
+    .meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .meta a { color: var(--accent); text-decoration: none; }
+    .meta a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 40px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="title">dsh-plugin-natural 插件源</h1>
+    <p class="subtitle" id="desc">正在加载索引数据...</p>
+
+    <div class="url-box">
+      <code id="index-url"></code>
+      <button id="copy-btn" type="button">复制索引源地址</button>
+    </div>
+    <p class="hint">
+      在 DeepSeek Harness (DSH) 中进入 <strong>插件 → 发现 → 管理/添加索引源</strong>，粘贴上方 <code>index.json</code> 链接即可订阅安装。
+    </p>
+
+    <section class="list" id="plugins"></section>
+
+    <footer>
+      <span>Format 1 · 由 <code>@deepseek-ai/dsh-plugin-market-index</code> 校验</span>
+      <span>
+        <a href="./index.json">index.json</a> ·
+        <a href="https://github.com/dsh-plugin-natural/dsh-plugin-index">GitHub 仓库</a> ·
+        <a href="https://github.com/orgs/dsh-plugin-natural/repositories">组织插件列表</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    const indexUrl = new URL('./index.json', location.href).href;
+    const urlEl = document.getElementById('index-url');
+    const copyBtn = document.getElementById('copy-btn');
+    urlEl.textContent = indexUrl;
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(indexUrl);
+        copyBtn.textContent = '已复制';
+        setTimeout(() => (copyBtn.textContent = '复制索引源地址'), 1800);
+      } catch {
+        window.prompt('请手动复制索引源地址：', indexUrl);
+      }
+    });
+
+    function pickText(value) {
+      if (!value) return '';
+      if (typeof value === 'string') return value;
+      return value.zh || value['zh-cn'] || value.en || Object.values(value)[0] || '';
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[c]);
+    }
+
+    fetch('./index.json')
+      .then((r) => r.json())
+      .then((data) => {
+        document.getElementById('title').textContent = pickText(data.title) || 'dsh-plugin-natural 插件源';
+        document.getElementById('desc').textContent = pickText(data.description) || '';
+        const root = document.getElementById('plugins');
+        if (!Array.isArray(data.plugins) || data.plugins.length === 0) {
+          root.innerHTML = '<p class="subtitle">当前暂无可收录的插件。</p>';
+          return;
+        }
+        root.innerHTML = data.plugins.map((p) => {
+          const title = pickText(p.title) || p.name;
+          const desc = pickText(p.description) || '';
+          const latest = p.versions?.[0];
+          const stars = p.metadata?.sortKeys?.github_stars;
+          const updated = latest?.publishTimestamp
+            ? new Date(latest.publishTimestamp * 1000).toISOString().slice(0, 10)
+            : '';
+          const repoUrl = p.repository?.url || latest?.source?.url || '';
+          const iconHtml = p.icon
+            ? `<img class="icon" src="${escapeHtml(p.icon)}" alt="" />`
+            : `<div class="icon-placeholder">${escapeHtml(title.slice(0, 1).toUpperCase())}</div>`;
+          return `
+            <article class="card">
+              ${iconHtml}
+              <div class="card-body">
+                <div class="card-head">
+                  <span class="card-title">${escapeHtml(title)}</span>
+                  <span class="pkg">${escapeHtml(p.name)}</span>
+                </div>
+                <p class="desc">${escapeHtml(desc)}</p>
+                <div class="meta">
+                  ${latest ? `<span>版本 v${escapeHtml(latest.version)}</span>` : ''}
+                  ${latest?.engines?.dsh ? `<span>DSH ${escapeHtml(latest.engines.dsh)}</span>` : ''}
+                  ${typeof stars === 'number' ? `<span>★ ${stars}</span>` : ''}
+                  ${updated ? `<span>更新于 ${updated}</span>` : ''}
+                  ${repoUrl ? `<a href="${escapeHtml(repoUrl)}" target="_blank" rel="noreferrer">仓库主页</a>` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      })
+      .catch((err) => {
+        document.getElementById('desc').textContent = '加载 index.json 失败：' + err.message;
+      });
+  </script>
+</body>
+</html>

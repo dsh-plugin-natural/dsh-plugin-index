@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/deepseek-ai/deepseek-harness",
+  "directory": "apps/plugin-market-generator/src",
+  "commit": "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87",
+  "license": "MIT"
+}

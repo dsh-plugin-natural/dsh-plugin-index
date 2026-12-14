@@ -1,0 +1,94 @@
+name: Build and Deploy DSH Plugin Index
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Daily at 02:17 UTC (10:17 Asia/Shanghai)
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-index
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Restore generator cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .plugin-market-cache
+          key: generator-${{ github.run_id }}
+          restore-keys: generator-
+
+      - name: Collect org repositories
+        run: npm run collect
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ORG: dsh-plugin-natural
+          INDEX_REPO: ${{ github.event.repository.name }}
+
+      - name: Generate raw index with official DSH generator
+        id: generate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          npm run generate 2> build/warnings.log
+          status=$?
+          if [ -s build/warnings.log ]; then
+            echo "=== Generator warnings ==="
+            cat build/warnings.log
+          fi
+          if [ "$status" -ge 2 ]; then
+            exit "$status"
+          fi
+          test -f site/raw.json
+
+      - name: Save generator cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .plugin-market-cache
+          key: generator-${{ github.run_id }}
+
+      - name: Finalize and validate Format 1 index
+        env:
+          INDEX_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/index.json
+        run: npm run finalize
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
