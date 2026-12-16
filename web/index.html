@@ -204,7 +204,7 @@
       })[c]);
     }
 
-    fetch('./index.json')
+    fetch('./index.json', { cache: 'no-store' })
       .then((r) => r.json())
       .then((data) => {
         document.getElementById('title').textContent = pickText(data.title) || 'dsh-plugin-natural 插件源';
