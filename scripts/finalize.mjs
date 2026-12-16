@@ -104,9 +104,9 @@ const index = {
   plugins,
 }
 
-// Strict Format-1 validation using the exact same validator package DSH Discover uses.
+// Strict validation using the exact same validator package DSH Discover uses.
 const validated = parseMarketIndex(index, INDEX_URL)
-console.log(`Validated Format 1 index against ${INDEX_URL}: ${validated.plugins.length} plugins`)
+console.log(`Validated plugin index against ${INDEX_URL}: ${validated.plugins.length} plugins`)
 for (const p of validated.plugins) {
   const latest = p.versions[0]
   console.log(`  - ${p.name} (${p.versions.length} version(s), latest ${latest.version})`)

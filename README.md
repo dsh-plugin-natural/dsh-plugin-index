@@ -1,6 +1,6 @@
 # dsh-plugin-natural 插件索引源
 
-[dsh-plugin-natural](https://github.com/orgs/dsh-plugin-natural/repositories) 组织的 **DeepSeek Harness (DSH)** 插件市场索引源（Format 1）。
+[dsh-plugin-natural](https://github.com/orgs/dsh-plugin-natural/repositories) 组织的 **DeepSeek Harness (DSH)** 插件市场索引源。
 
 ## 索引源地址
 
